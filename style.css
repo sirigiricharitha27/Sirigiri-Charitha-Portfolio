@@ -44,3 +44,39 @@
 @media (max-width: 850px) {
   .research-layout > div:first-child h2 span { margin-left: 0.18em; }
 }
+
+
+/* Week 3: GitHub repository cards and theme toggle */
+.theme-toggle{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:6px;padding:8px 11px;font:10px var(--mono);cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.repo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.repo-card{min-width:0;padding:21px;background:var(--panel);border:1px solid var(--line);border-radius:9px;display:flex;flex-direction:column;min-height:190px;transition:.2s}
+.repo-card:hover{transform:translateY(-4px);border-color:rgba(156,240,208,.45)}
+.repo-card-top,.repo-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.repo-label,.repo-stars{font:9px var(--mono);color:var(--muted)}
+.repo-stars{color:var(--accent)}
+.repo-card h3{font-size:15px;margin:17px 0 8px;overflow-wrap:anywhere}
+.repo-card h3 a:hover,.repo-card-bottom a:hover{color:var(--accent)}
+.repo-card p{font-size:11px;color:var(--muted);line-height:1.8;flex:1;overflow-wrap:anywhere}
+.repo-card-bottom{border-top:1px solid var(--line);padding-top:13px;margin-top:16px}
+.repo-language,.repo-card-bottom a{font:9px var(--mono);color:var(--muted)}
+.repo-card-bottom a{color:var(--accent)}
+.repo-status{grid-column:1/-1;color:var(--muted);font-size:13px;padding:22px 0}
+.repo-error{color:#d98282}
+.repo-error a{color:var(--accent);text-decoration:underline}
+.github-profile-link{align-self:center}
+body:not(.dark){--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--text:#182235;--muted:#596579;--line:rgba(45,65,95,.16);--accent:#087f68;--accent2:#4168b5}
+body:not(.dark){background:var(--bg);color:var(--text)}
+body:not(.dark) .site-header{background:rgba(245,247,251,.9)}
+body:not(.dark) .section-muted{background:#eaf0f7}
+body:not(.dark) .nav-links{color:var(--muted)}
+body:not(.dark) .nav-contact{color:var(--text)!important}
+body:not(.dark) .menu-toggle{color:var(--text)}
+body:not(.dark) .nav-links.open{background:#f5f7fb}
+body:not(.dark) .hero-card{background:linear-gradient(145deg,#fff,#eaf0f7);box-shadow:0 25px 80px rgba(25,45,75,.12)}
+body:not(.dark) .floating-chip{background:#fff;box-shadow:0 10px 30px rgba(25,45,75,.1)}
+body:not(.dark) .project-art{border-color:rgba(30,50,80,.12)}
+body:not(.dark) .button-ghost{color:var(--text)}
+body:not(.dark) .cert-item strong{color:var(--text)}
+@media(max-width:850px){.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-toggle{margin-top:3px}}
+@media(max-width:600px){.repo-grid{grid-template-columns:1fr}.theme-toggle{width:100%;text-align:left}.github-profile-link{display:inline-block;margin-top:14px}}
