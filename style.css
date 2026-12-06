@@ -80,3 +80,28 @@ body:not(.dark) .button-ghost{color:var(--text)}
 body:not(.dark) .cert-item strong{color:var(--text)}
 @media(max-width:850px){.repo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.theme-toggle{margin-top:3px}}
 @media(max-width:600px){.repo-grid{grid-template-columns:1fr}.theme-toggle{width:100%;text-align:left}.github-profile-link{display:inline-block;margin-top:14px}}
+
+
+/* Week 3 fixes: tablet nav, light-theme contrast, background glow overflow */
+.background-glow{width:min(420px,100vw)}
+.glow-one{right:0}
+.glow-two{left:0}
+
+@media (max-width: 850px) {
+  .menu-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:76px;left:0;right:0;padding:20px 24px 24px;background:#0d1527;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:18px}
+  .nav-links.open{display:flex}
+  body:not(.dark) .nav-links.open{background:#f5f7fb}
+}
+@media (max-width: 600px) {
+  .nav-links{top:66px}
+}
+
+body:not(.dark){--accent:#06765f}
+body:not(.dark) .button-primary{color:#fff}
+body:not(.dark) .repo-error{color:#b42318}
+
+/* Clip the decorative hero rings below 1200px so they cannot widen the page */
+@media (max-width: 1199px) {
+  .hero-visual{overflow:hidden}
+}
