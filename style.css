@@ -39,3 +39,8 @@
   .skills-grid { grid-template-columns: minmax(0, 1fr); }
   .about-facts { flex-wrap: wrap; gap: 16px; }
 }
+
+/* Fix the hidden line-break spacing in the research heading on tablet/mobile */
+@media (max-width: 850px) {
+  .research-layout > div:first-child h2 span { margin-left: 0.18em; }
+}
