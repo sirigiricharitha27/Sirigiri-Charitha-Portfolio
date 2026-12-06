@@ -1,6 +1,8 @@
 (() => {
   "use strict";
 
+  console.info("Portfolio script loaded successfully.");
+
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   const projectsGrid = document.getElementById("projectsGrid");
