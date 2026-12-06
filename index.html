@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="dark">
   <div class="background-glow glow-one"></div>
   <div class="background-glow glow-two"></div>
   <header class="site-header">
@@ -19,7 +19,7 @@
       <a class="brand" href="#home"><span class="brand-mark">SC</span><span>Sirigiri Charitha</span></a>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#contact" class="nav-contact">Contact <span>-></span></a>
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#research">Research</a><a href="#github-repos">GitHub Repos</a><a href="#contact" class="nav-contact">Contact <span>-></span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="true">☀ Light mode</button>
       </div>
     </nav>
   </header>
@@ -88,9 +88,17 @@
       <p class="more-work">More experiments and code on <a href="https://github.com/sirigiricharitha27" target="_blank" rel="noreferrer">my GitHub profile -></a>.</p>
     </section>
 
+    <section class="section container" id="github-repos">
+      <div class="section-heading projects-heading">
+        <div><p class="eyebrow">04 / OPEN SOURCE</p><h2>My GitHub <span>repositories.</span></h2><p class="section-subtitle">A live view of my public work, fetched directly from the GitHub REST API.</p></div>
+        <a class="project-count github-profile-link" href="https://github.com/sirigiricharitha27" target="_blank" rel="noreferrer">VIEW GITHUB PROFILE -></a>
+      </div>
+      <div class="repo-grid" id="repoGrid" aria-live="polite" aria-busy="true"><p class="repo-status">Loading repositories...</p></div>
+    </section>
+
     <section class="section section-muted" id="research">
       <div class="container research-layout">
-        <div><p class="eyebrow">04 / RESEARCH & LEARNING</p><h2>Learning beyond <br><span>the classroom.</span></h2><p class="section-subtitle">I enjoy connecting academic concepts with practical projects and research.</p></div>
+        <div><p class="eyebrow">05 / RESEARCH & LEARNING</p><h2>Learning beyond <br><span>the classroom.</span></h2><p class="section-subtitle">I enjoy connecting academic concepts with practical projects and research.</p></div>
         <div class="research-content">
           <article class="research-item"><div class="research-index">R / 01</div><div><span class="research-label">RESEARCH PROJECT | IEEE ICNCCom 2026</span><h3>HEBAP-FDS: A Hybrid Explainable Behavioral-Aware Privacy-Preserving Fraud Detection System</h3><p>Research work on privacy-aware fraud detection using behavioral intelligence, asynchronous federated learning, adversarial defense and explainable AI.</p><p class="research-authors"><strong>Authors:</strong> Sirigiri Charitha | Dhivya Mohan | Dr. G. Sujatha (Guide)</p><a href="https://github.com/sirigiricharitha27/HEBAP-FDS" target="_blank" rel="noreferrer" class="text-link">Paper source & project files -></a></div></article>
           <div class="cert-list">
@@ -112,7 +120,7 @@
     </section>
 
     <section class="section container contact-section" id="contact">
-      <p class="eyebrow">05 / CONTACT</p><h2>Have an opportunity<br>or idea? <span>Let's connect.</span></h2><p class="contact-copy">I'm open to internships, collaborative projects and opportunities to learn and contribute.</p>
+      <p class="eyebrow">06 / CONTACT</p><h2>Have an opportunity<br>or idea? <span>Let's connect.</span></h2><p class="contact-copy">I'm open to internships, collaborative projects and opportunities to learn and contribute.</p>
       <div class="contact-actions"><a class="button button-primary" href="mailto:sirigiricharitha27@gmail.com">Email me <span>-></span></a><a class="button button-ghost" href="https://www.linkedin.com/in/sirigiri-charitha-9b5b60373" target="_blank" rel="noreferrer">Connect on LinkedIn <span>-></span></a></div>
       <div class="contact-email">sirigiricharitha27@gmail.com</div>
     </section>
