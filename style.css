@@ -105,3 +105,20 @@ body:not(.dark) .repo-error{color:#b42318}
 @media (max-width: 1199px) {
   .hero-visual{overflow:hidden}
 }
+
+
+/* Week 4: accessible contact form and keyboard focus */
+.contact-form{max-width:680px;margin:38px auto 0;text-align:left;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+.form-field{display:flex;flex-direction:column;gap:8px;margin-bottom:19px}
+.form-field label{font-size:12px;font-weight:700;color:var(--text)}
+.form-field input,.form-field textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text);font:13px var(--sans);line-height:1.6}
+.form-field textarea{resize:vertical;min-height:130px}
+.form-field input[aria-invalid="true"],.form-field textarea[aria-invalid="true"]{border-color:#c2413b}
+.field-error{min-height:0;color:#c2413b;font-size:11px;line-height:1.5}
+.field-error:empty{display:none}
+.form-status{min-height:22px;margin-top:14px;color:var(--accent);font-size:12px;line-height:1.6}
+.contact-submit{border:0;cursor:pointer;font-family:var(--sans)}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--accent2);outline-offset:4px}
+body:not(.dark) .field-error{color:#b42318}
+body:not(.dark) .form-field input,body:not(.dark) .form-field textarea{background:#fff}
+@media(max-width:600px){.contact-form{padding:20px 16px}.contact-submit{width:100%;justify-content:center}}
