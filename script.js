@@ -163,6 +163,65 @@
     });
   });
 
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const formStatus = document.getElementById("formStatus");
+    const fields = [
+      { input: document.getElementById("contactName"), error: document.getElementById("nameError"), label: "Name" },
+      { input: document.getElementById("contactEmail"), error: document.getElementById("emailError"), label: "Email" },
+      { input: document.getElementById("contactMessage"), error: document.getElementById("messageError"), label: "Message" }
+    ];
+
+    function setFieldError(field, message) {
+      field.error.textContent = message;
+      field.input.setAttribute("aria-invalid", message ? "true" : "false");
+    }
+
+    contactForm.addEventListener("submit", event => {
+      event.preventDefault();
+      let isValid = true;
+
+      fields.forEach(field => setFieldError(field, ""));
+      if (formStatus) formStatus.textContent = "";
+
+      const [nameField, emailField, messageField] = fields;
+      if (!nameField.input.value.trim()) {
+        setFieldError(nameField, "Please enter your name.");
+        isValid = false;
+      }
+      const emailValue = emailField.input.value.trim();
+      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      if (!emailValue) {
+        setFieldError(emailField, "Please enter your email address.");
+        isValid = false;
+      } else if (!emailPattern.test(emailValue)) {
+        setFieldError(emailField, "Please enter a valid email address.");
+        isValid = false;
+      }
+      if (!messageField.input.value.trim()) {
+        setFieldError(messageField, "Please enter a message.");
+        isValid = false;
+      } else if (messageField.input.value.trim().length < 20) {
+        setFieldError(messageField, "Your message must be at least 20 characters.");
+        isValid = false;
+      }
+
+      if (!isValid) {
+        const firstInvalid = fields.find(field => field.input.getAttribute("aria-invalid") === "true");
+        if (firstInvalid) firstInvalid.input.focus();
+        if (formStatus) formStatus.textContent = "Please correct the highlighted fields and try again.";
+        return;
+      }
+
+      contactForm.reset();
+      fields.forEach(field => {
+        setFieldError(field, "");
+        field.input.removeAttribute("aria-invalid");
+      });
+      if (formStatus) formStatus.textContent = "Thank you! Your form was validated successfully. This demo does not send an email yet.";
+    });
+  }
+
   renderProjects();
   loadRepos();
   const year = document.getElementById("year");
