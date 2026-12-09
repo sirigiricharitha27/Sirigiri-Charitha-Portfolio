@@ -190,7 +190,7 @@
         isValid = false;
       }
       const emailValue = emailField.input.value.trim();
-      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       if (!emailValue) {
         setFieldError(emailField, "Please enter your email address.");
         isValid = false;
