@@ -9,8 +9,6 @@
   const filterButtons = [...document.querySelectorAll(".filter-button")];
   const projectCount = document.querySelector(".project-count");
   const themeToggle = document.getElementById("themeToggle");
-  const repoGrid = document.getElementById("repoGrid");
-  const githubUsername = "sirigiricharitha27";
 
   function applyTheme(theme) {
     const isDark = theme === "dark";
@@ -41,53 +39,6 @@
       }
     });
   }
-
-  function escapeRepoText(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    })[character]);
-  }
-
-  function renderRepos(repos) {
-    if (!repoGrid) return;
-    const visibleRepos = repos.filter(repo => !repo.fork).slice(0, 12);
-    if (!visibleRepos.length) {
-      repoGrid.innerHTML = '<p class="repo-status">No public repositories were found yet.</p>';
-      repoGrid.setAttribute("aria-busy", "false");
-      return;
-    }
-    repoGrid.innerHTML = visibleRepos.map(repo => `
-      <article class="repo-card">
-        <div class="repo-card-top"><span class="repo-label">PUBLIC REPOSITORY</span><span class="repo-stars">★ ${Number(repo.stargazers_count) || 0}</span></div>
-        <h3><a href="${escapeRepoText(repo.html_url)}" target="_blank" rel="noopener noreferrer">${escapeRepoText(repo.name)}</a></h3>
-        <p>${escapeRepoText(repo.description || "No description yet.")}</p>
-        <div class="repo-card-bottom"><span class="repo-language">${escapeRepoText(repo.language || "Language not specified")}</span><a href="${escapeRepoText(repo.html_url)}" target="_blank" rel="noopener noreferrer">View repo -></a></div>
-      </article>`).join("");
-    repoGrid.setAttribute("aria-busy", "false");
-  }
-
-  async function loadRepos() {
-    if (!repoGrid) return;
-    repoGrid.innerHTML = '<p class="repo-status">Loading repositories...</p>';
-    repoGrid.setAttribute("aria-busy", "true");
-    try {
-      const response = await fetch(`https://api.github.com/users/${githubUsername}/repos?per_page=100&sort=updated`);
-      if (!response.ok) {
-        throw new Error(`GitHub returned status ${response.status}`);
-      }
-      const repos = await response.json();
-      if (!Array.isArray(repos)) {
-        throw new Error("The GitHub API returned an unexpected response.");
-      }
-      repos.sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at));
-      renderRepos(repos);
-    } catch (error) {
-      console.error("Unable to load GitHub repositories:", error);
-      repoGrid.innerHTML = '<p class="repo-status repo-error">Could not load repositories right now. Please check your connection or visit <a href="https://github.com/sirigiricharitha27" target="_blank" rel="noreferrer">my GitHub profile</a>.</p>';
-      repoGrid.setAttribute("aria-busy", "false");
-    }
-  }
-
 
   const projects = [
     { title:"HEBAP-FDS", description:"An IEEE ICNCCom 2026 research project proposing a Hybrid Explainable Behavioral-Aware Privacy-Preserving Fraud Detection System (HEBAP-FDS), combining behavioral anomaly profiling, asynchronous federated learning, adversarial defense and explainable AI.", tags:["Python","Federated Learning","XAI"], link:"https://github.com/sirigiricharitha27/HEBAP-FDS", categories:["research"], type:"RESEARCH | IEEE ICNCCom 2026", artClass:"art-circuit", art:'<span>HEBAP</span><i></i><b></b>' },
@@ -223,7 +174,6 @@
   }
 
   renderProjects();
-  loadRepos();
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
   document.documentElement.classList.add("js-ready");
