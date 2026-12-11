@@ -122,3 +122,15 @@ body:not(.dark) .repo-error{color:#b42318}
 body:not(.dark) .field-error{color:#b42318}
 body:not(.dark) .form-field input,body:not(.dark) .form-field textarea{background:#fff}
 @media(max-width:600px){.contact-form{padding:20px 16px}.contact-submit{width:100%;justify-content:center}}
+
+
+/* Certifications: clean two-column credential layout */
+.credentials-heading{max-width:720px;margin-bottom:38px;text-align:left}
+.credentials-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.credential-card{min-width:0;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;align-items:start;gap:14px;padding:20px 19px;background:var(--panel);border:1px solid var(--line);border-radius:9px;transition:border-color .2s,transform .2s}
+.credential-card:hover{border-color:rgba(156,240,208,.45);transform:translateY(-2px)}
+.credential-number{font:10px var(--mono);color:var(--accent);padding-top:3px}
+.credential-card h3{font-size:13px;line-height:1.55;font-weight:800;overflow-wrap:anywhere}
+.credential-card p{font-size:11px;color:var(--muted);line-height:1.65;margin-top:5px}
+.credential-mark{font:14px var(--mono);color:var(--accent2);text-align:right}
+@media(max-width:700px){.credentials-grid{grid-template-columns:minmax(0,1fr)}.credential-card{padding:17px}}
