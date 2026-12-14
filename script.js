@@ -8,7 +8,7 @@
   const sparkleLayer = document.getElementById("sparkleLayer");
   const filterButtons = [...document.querySelectorAll(".filter-button")];
 
-  const roles = ["Cybersecurity", "Software Development", "Cloud Computing", "AI & Machine Learning"];
+  const roles = ["security at its core", "safer digital experiences", "security-aware applications", "ideas built through hackathons"];
   let roleIndex = 0;
   let deleting = false;
   let typePosition = roles[0].length;
