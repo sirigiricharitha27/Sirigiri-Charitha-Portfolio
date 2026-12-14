@@ -105,3 +105,51 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans)}
 .pill-button.secondary{background:#fff;color:#b66c8b;border-color:#f0dce4}
 .pill-button.secondary:hover{background:#fff2f6}
 .sparkle{color:#e99ab5}
+
+
+/* Final blush-pink polish: same layout and section flow, with a little more rose warmth. */
+:root{
+  --bg:#fff7fa;
+  --surface:#fffdfd;
+  --surface-2:#fff0f4;
+  --ink:#513d49;
+  --muted:#897680;
+  --teal:#e58eae;
+  --teal-dark:#c96f93;
+  --coral:#f4b5c9;
+  --line:#f2dce5;
+}
+.brand:before{
+  content:'♛';
+  display:inline-grid;
+  place-items:center;
+  width:31px;
+  height:31px;
+  margin-right:9px;
+  border-radius:50%;
+  background:#ffe8f0;
+  color:#c96f93;
+  font:700 16px var(--sans);
+}
+.hello span{color:#d982a2}
+.flower{color:#d982a2}
+.contact-kicker{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.availability-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border:1px solid #efcbd9;
+  border-radius:999px;
+  background:#fffafd;
+  color:#bd6689;
+  font:800 10px var(--sans);
+  letter-spacing:.09em;
+}
+.availability-pill i{
+  width:7px;height:7px;border-radius:50%;
+  background:#83b99a;
+  box-shadow:0 0 0 3px #e8f4ec;
+}
+.contact-inner h2 span{color:#c96f93}
+@media(max-width:760px){.brand:before{width:28px;height:28px}}
