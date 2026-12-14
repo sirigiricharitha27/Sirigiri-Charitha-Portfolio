@@ -1,43 +1,67 @@
-# Sirigiri Charitha — Portfolio
+# Sirigiri Charitha — Personal Portfolio
 
-A responsive personal portfolio built with HTML, CSS, and vanilla JavaScript.
+A personal portfolio showcasing my work across **Cyber Security and Digital Forensics**, software development, applied AI, cloud technologies, research and hackathons.
 
-## Week 2 features
-- Responsive layout with mobile and tablet breakpoints.
-- Mobile navigation menu that opens and closes with the menu button.
-- Project cards generated from a JavaScript data array.
-- Project category filters for Software, AI / ML, Cybersecurity, and Research.
-
-## Week 3 features
-- Fetches public repositories from the GitHub REST API using `fetch` and `async/await`.
-- Displays repository name, description, primary language, star count, and repository link.
-- Shows a loading message while repository data is being fetched.
-- Displays a friendly error message if the API request fails.
-- Sorts repositories by most recently updated and displays up to 12 non-fork repositories.
-- Dark/light theme toggle with the selected preference saved in `localStorage`.
-
-## Week 4 features
-- Contact form with name, email, and minimum 20-character message validation.
-- Field-specific error messages, keyboard focus on the first invalid field, and an accessible live status message.
-- Visible keyboard focus styles for links, buttons, and form controls.
-- Responsive contact form styling for desktop and mobile.
-- The form is a front-end validation demo; it does not send email without a backend or form service.
+Built with semantic HTML, custom CSS and vanilla JavaScript. The site is responsive, lightweight and interactive without a front-end framework.
 
 ## Live portfolio
-https://sirigiricharitha27.github.io/Sirigiri-Charitha-Portfolio/
 
-## Screenshot
-Add a current screenshot of the completed portfolio to `screenshots/week4-portfolio.png` and embed it here before submitting Week 4.
+[View the portfolio](https://sirigiricharitha27.github.io/Sirigiri-Charitha-Portfolio/)
 
-## What I learned
-- Validating form inputs with JavaScript and displaying useful field-level feedback.
-- Improving keyboard accessibility with labels, focus indicators, and live status announcements.
-- Preparing a responsive static portfolio for deployment with GitHub Pages.
+## About
+
+I am pursuing an Integrated M.Tech in Computer Science and Engineering at **SRM Institute of Science and Technology**, with **Cyber Security and Digital Forensics (CS & DF)** as my main specialization.
+
+I enjoy building practical software, exploring security concepts, learning through hands-on projects and participating in hackathons. Hackathons give me opportunities to collaborate, prototype ideas, work through constraints and learn from other builders.
+
+## Portfolio sections
+
+- **Projects:** Security-focused applications, software tools, AI experiments and research.
+- **Technical skills:** Cybersecurity, digital forensics, programming, web development, AI and cloud foundations.
+- **Certifications:** Selected learning milestones across security, cloud, AI, networking and computer science.
+- **Highlights:** Research, CTF participation, hackathon involvement, student leadership and fencing.
+
+## Tech stack
+
+- HTML5
+- CSS3, responsive layouts and motion effects
+- Vanilla JavaScript
+- Google Fonts
+- GitHub Pages
 
 ## Run locally
-Open `index.html` in a browser. If you use VS Code, the Live Server extension is an optional alternative.
 
-## Files
-- `index.html` — page content and structure
-- `style.css` — layout, responsive styles, repository cards, and themes
-- `script.js` — project rendering, filters, mobile navigation, GitHub API, and theme preference
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/sirigiricharitha27/Sirigiri-Charitha-Portfolio.git
+   ```
+2. Open the project folder.
+3. Open `index.html` in a browser. VS Code Live Server is optional.
+
+No build step or package installation is required.
+
+## Project structure
+
+```text
+.
+├── index.html    # Portfolio content and structure
+├── style.css     # Visual system, responsive layout and animations
+├── script.js     # Project cards, filters, navigation and interactions
+└── README.md     # Project documentation
+```
+
+## Accessibility and motion
+
+- Responsive layouts for desktop, tablet and mobile.
+- Keyboard-visible focus styles.
+- Reduced-motion preferences are respected.
+- Cursor effects are disabled on touch devices and when reduced motion is requested.
+- Project filters expose their selected state to assistive technology.
+
+## Connect
+
+- Email: [sirigiricharitha27@gmail.com](mailto:sirigiricharitha27@gmail.com)
+- LinkedIn: [Sirigiri Charitha](https://www.linkedin.com/in/sirigiri-charitha-9b5b60373/)
+- GitHub: [sirigiricharitha27](https://github.com/sirigiricharitha27)
+
+© Sirigiri Charitha. All rights reserved.
