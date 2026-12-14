@@ -8,30 +8,24 @@
   const sparkleLayer = document.getElementById("sparkleLayer");
   const filterButtons = [...document.querySelectorAll(".filter-button")];
 
-  const roles = ["security at its core", "safer digital experiences", "security-aware applications", "ideas built through hackathons"];
-  let roleIndex = 0;
-  let deleting = false;
-  let typePosition = roles[0].length;
-
+  const roles = ["security at its core", "privacy in mind", "safer digital experiences", "secure ideas into working software"];
+  let roleIndex = 0, deleting = true, typePosition = roles[0].length;
   function typeRoles() {
     if (!typedRole || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const current = roles[roleIndex];
-    typePosition += deleting ? -1 : 1;
-    typedRole.textContent = current.slice(0, typePosition);
-    let delay = deleting ? 55 : 95;
-    if (!deleting && typePosition === current.length) {
-      deleting = true;
-      delay = 1350;
-    } else if (deleting && typePosition === 0) {
-      deleting = false;
-      roleIndex = (roleIndex + 1) % roles.length;
-      delay = 280;
+    if (deleting) {
+      typePosition = Math.max(0, typePosition - 1);
+      typedRole.textContent = current.slice(0, typePosition);
+      if (!typePosition) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; window.setTimeout(typeRoles, 250); return; }
+      window.setTimeout(typeRoles, 42); return;
     }
-    window.setTimeout(typeRoles, delay);
+    const next = roles[roleIndex];
+    typePosition = Math.min(next.length, typePosition + 1);
+    typedRole.textContent = next.slice(0, typePosition);
+    if (typePosition === next.length) { deleting = true; window.setTimeout(typeRoles, 1800); return; }
+    window.setTimeout(typeRoles, 78);
   }
-  if (typedRole && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    window.setTimeout(typeRoles, 1500);
-  }
+  if (typedRole && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) window.setTimeout(typeRoles, 2300);
 
   const projects = [
     {
