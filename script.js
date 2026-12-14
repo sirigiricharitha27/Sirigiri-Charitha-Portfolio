@@ -1,106 +1,158 @@
 (() => {
   "use strict";
 
-  console.info("Portfolio script loaded successfully.");
-
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   const projectsGrid = document.getElementById("projectsGrid");
+  const typedRole = document.getElementById("typedRole");
+  const sparkleLayer = document.getElementById("sparkleLayer");
   const filterButtons = [...document.querySelectorAll(".filter-button")];
-  const projectCount = document.querySelector(".project-count");
-  const themeToggle = document.getElementById("themeToggle");
 
-  function applyTheme(theme) {
-    const isDark = theme === "dark";
-    document.body.classList.toggle("dark", isDark);
-    if (themeToggle) {
-      themeToggle.textContent = isDark ? "☀ Light mode" : "☾ Dark mode";
-      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-      themeToggle.setAttribute("aria-pressed", String(isDark));
+  const roles = ["Cybersecurity", "Software Development", "Cloud Computing", "AI & Machine Learning"];
+  let roleIndex = 0;
+  let deleting = false;
+  let typePosition = roles[0].length;
+
+  function typeRoles() {
+    if (!typedRole || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const current = roles[roleIndex];
+    typePosition += deleting ? -1 : 1;
+    typedRole.textContent = current.slice(0, typePosition);
+    let delay = deleting ? 55 : 95;
+    if (!deleting && typePosition === current.length) {
+      deleting = true;
+      delay = 1350;
+    } else if (deleting && typePosition === 0) {
+      deleting = false;
+      roleIndex = (roleIndex + 1) % roles.length;
+      delay = 280;
     }
+    window.setTimeout(typeRoles, delay);
   }
-
-  let savedTheme = "dark";
-  try {
-    savedTheme = localStorage.getItem("portfolio-theme") || "dark";
-  } catch (error) {
-    console.warn("Theme preference could not be read from localStorage.", error);
-  }
-  applyTheme(savedTheme);
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", () => {
-      const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
-      applyTheme(nextTheme);
-      try {
-        localStorage.setItem("portfolio-theme", nextTheme);
-      } catch (error) {
-        console.warn("Theme preference could not be saved.", error);
-      }
-    });
+  if (typedRole && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.setTimeout(typeRoles, 1500);
   }
 
   const projects = [
-    { title:"HEBAP-FDS", description:"An IEEE ICNCCom 2026 research project proposing a Hybrid Explainable Behavioral-Aware Privacy-Preserving Fraud Detection System (HEBAP-FDS), combining behavioral anomaly profiling, asynchronous federated learning, adversarial defense and explainable AI.", tags:["Python","Federated Learning","XAI"], link:"https://github.com/sirigiricharitha27/HEBAP-FDS", categories:["research"], type:"RESEARCH | IEEE ICNCCom 2026", artClass:"art-circuit", art:'<span>HEBAP</span><i></i><b></b>' },
-    { title:"LifeLoop AI", description:"A consent-first AI caregiving assistant designed for proactive, privacy-aware family support and contextual care coordination.", tags:["Python","SQLite","MCP","Amazon Bedrock"], link:"https://github.com/sirigiricharitha27/LifeLoop-AI", categories:["software","ai","security"], type:"AI | CARE TECHNOLOGY", artClass:"art-life", art:'<span class="life-orbit">*</span><span class="life-word">LifeLoop</span>' },
-    { title:"ScamShield – Advanced", description:"A security-focused application for analysing suspicious content and presenting supporting evidence through a web interface.", tags:["Python","Flask","SQLite","JavaScript","OpenCV","ReportLab"], link:"https://github.com/sirigiricharitha27/ScamShield-Advanced", categories:["software","security"], type:"CYBERSECURITY | WEB APP", artClass:"art-shield", art:'<span>SCAM<span>SHIELD</span></span><i></i>' },
-    { title:"VoiceShield AI", description:"An AI-focused voice application with multilingual interface considerations and supporting backend, frontend and testing components.", tags:["Python","Flask","React","SQLite","Gnani Prisma","Groq"], link:"https://github.com/sirigiricharitha27/VoiceShield-AI", categories:["software","ai"], type:"AI | VOICE INTERFACE", artClass:"art-voice", art:'<div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>VOICE / SHIELD</span>' },
-    { title:"PrepPilot AI", description:"An AI-assisted preparation platform designed to support structured learning and interview or assessment readiness.", tags:["Node.js","JavaScript","HTML/CSS","BharatCode AI"], link:"https://github.com/sirigiricharitha27/PrepPilot-AI", categories:["software"], type:"PRODUCTIVITY | WEB APP", artClass:"art-prep", art:'<span class="prep-symbol">P<span>+</span></span><span>PREPPILOT</span>' },
-    { title:"LIFEGRID AI", description:"An AI-oriented project exploring connected digital workflows and intelligent assistance.", tags:["Python","Flask","SQLite","JavaScript","BharatCode AI"], link:"https://github.com/sirigiricharitha27/LIFEGRID-AI", categories:["software","ai"], type:"AI | DIGITAL SOLUTIONS", artClass:"art-grid", art:'<div class="grid-mark">L<span>G</span></div><span>LIFEGRID AI</span>' },
-    { title:"Skin Cancer Detection", description:"A deep-learning project exploring skin lesion image classification using CNN-based approaches and computer vision.", tags:["Python","TensorFlow","Keras","CNN","Flask","MySQL"], link:"https://github.com/sirigiricharitha27/Skin-Cancer-Detection", categories:["ai"], type:"MACHINE LEARNING", artClass:"art-skin", art:'<div class="skin-rings"><i></i><i></i><i></i></div><span>SKIN / AI</span>' },
-    { title:"ScamSathi", description:"A project focused on helping users recognise and understand potential online scams through a security-oriented digital experience.", tags:["Python","Flask","SQLite","Bootstrap","ReportLab"], link:"https://github.com/sirigiricharitha27/ScamSathi_Project", categories:["software","security"], type:"CYBERSECURITY | AWARENESS", artClass:"art-shield", art:'<span>SCAM<span>SATHI</span></span><i></i>' },
-    { title:"HandoverIQ", description:"A project focused on making handovers and information continuity more organised through a digital workflow.", tags:["Python","FastAPI","GitHub REST API","JavaScript"], link:"https://github.com/sirigiricharitha27/HandoverIQ", categories:["software"], type:"SOFTWARE | WORKFLOW", artClass:"art-handover", art:'<span class="handover-icon"></span><span>HANDOVER IQ</span>' }
+    {
+      title: "HEBAP-FDS",
+      description: "Research on a Hybrid Explainable Behavioral-Aware Privacy-Preserving Fraud Detection System, exploring behavioral profiling, federated learning, adversarial defense and explainable AI.",
+      tags: ["Python", "Federated Learning", "Explainable AI"],
+      link: "https://github.com/sirigiricharitha27/HEBAP-FDS",
+      categories: ["research", "security", "ai"],
+      type: "IEEE ICNCCom 2026 · RESEARCH",
+      art: '<span class="art-symbol">⌁</span><span class="art-caption">PRIVACY × AI</span>',
+      artClass: "art-research"
+    },
+    {
+      title: "ScamShield Advanced",
+      description: "A security-focused application for analysing suspicious content and helping users understand potential online threats through a web interface.",
+      tags: ["Python", "Flask", "SQLite", "JavaScript", "OpenCV"],
+      link: "https://github.com/sirigiricharitha27/ScamShield-Advanced",
+      categories: ["security", "software"],
+      type: "CYBERSECURITY · WEB APP",
+      art: '<span class="art-word">SCAM<span style="color:#ffc7dc">SHIELD</span></span><span class="art-caption">SAFER DIGITAL LIFE</span>',
+      artClass: "art-shield"
+    },
+    {
+      title: "ScamSathi",
+      description: "A digital safety project designed to help people recognise and understand potential online scams with accessible, practical information.",
+      tags: ["Python", "Flask", "SQLite", "Bootstrap", "ReportLab"],
+      link: "https://github.com/sirigiricharitha27/ScamSathi_Project",
+      categories: ["security", "software"],
+      type: "CYBERSECURITY · AWARENESS",
+      art: '<span class="art-symbol">♡</span><span class="art-caption">THINK BEFORE YOU CLICK</span>',
+      artClass: "art-shield"
+    },
+    {
+      title: "VoiceShield AI",
+      description: "A multilingual voice-focused AI application designed around accessible interactions, with support for Indian languages.",
+      tags: ["React", "Gnani Prisma", "Groq", "Prisma"],
+      link: "https://github.com/sirigiricharitha27/VoiceShield-AI",
+      categories: ["software", "ai"],
+      type: "AI · VOICE EXPERIENCE",
+      art: '<span class="art-symbol">♫</span><span class="art-caption">VOICE × LANGUAGE</span>',
+      artClass: "art-voice"
+    },
+    {
+      title: "LifeLoop AI",
+      description: "A consent-first AI caregiving assistant exploring proactive family support and contextual care coordination.",
+      tags: ["MCP", "Amazon Bedrock", "AI"],
+      link: "https://github.com/sirigiricharitha27/LifeLoop-AI",
+      live: "https://lifeloop-ai-ldvb.onrender.com/",
+      categories: ["software", "ai"],
+      type: "AI · CARE TECHNOLOGY",
+      art: '<span class="art-symbol">✿</span><span class="art-caption">CARE, CONNECTED</span>',
+      artClass: "art-life"
+    },
+    {
+      title: "LIFEGRID AI",
+      description: "An AI-oriented project exploring connected digital workflows and intelligent assistance.",
+      tags: ["Python", "Flask", "SQLite", "JavaScript"],
+      link: "https://github.com/sirigiricharitha27/LIFEGRID-AI",
+      categories: ["software", "ai"],
+      type: "AI · DIGITAL SOLUTIONS",
+      art: '<span class="art-symbol">▦</span><span class="art-caption">LIFEGRID AI</span>',
+      artClass: "art-grid"
+    },
+    {
+      title: "PrepPilot AI",
+      description: "An AI-assisted preparation platform designed to support structured learning and interview or assessment readiness.",
+      tags: ["Node.js", "JavaScript", "BharatCode AI"],
+      link: "https://github.com/sirigiricharitha27/PrepPilot-AI",
+      categories: ["software", "ai"],
+      type: "PRODUCTIVITY · WEB APP",
+      art: '<span class="art-symbol">P+</span><span class="art-caption">PREP WITH PURPOSE</span>',
+      artClass: "art-prep"
+    },
+    {
+      title: "HandoverIQ",
+      description: "A workflow-focused application exploring clearer handovers and information continuity with GitHub integration.",
+      tags: ["FastAPI", "Python", "GitHub REST API"],
+      link: "https://github.com/sirigiricharitha27/HandoverIQ",
+      categories: ["software"],
+      type: "SOFTWARE · WORKFLOW",
+      art: '<span class="art-symbol">⇢</span><span class="art-caption">HANDOVER IQ</span>',
+      artClass: "art-handover"
+    },
+    {
+      title: "Skin Cancer Detection",
+      description: "A machine-learning project exploring skin lesion image classification using a convolutional neural network.",
+      tags: ["Python", "TensorFlow", "Keras", "CNN", "MySQL"],
+      link: "https://github.com/sirigiricharitha27/Skin-Cancer-Detection",
+      categories: ["ai"],
+      type: "MACHINE LEARNING",
+      art: '<span class="art-symbol">◉</span><span class="art-caption">IMAGE CLASSIFICATION</span>',
+      artClass: "art-skin"
+    }
   ];
 
-  function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
-    })[character]);
+  function safeText(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
   }
 
-  function createProjectCard(project, index) {
-    const tags = project.tags.map(tag => `<span>${escapeHTML(tag)}</span>`).join("");
+  function projectCard(project, index) {
+    const tags = project.tags.map(tag => `<span>${safeText(tag)}</span>`).join("");
+    const liveLink = project.live
+      ? `<a href="${safeText(project.live)}" target="_blank" rel="noopener noreferrer">live demo ↗</a>`
+      : "";
     return `
-      <article class="project-card" data-category="${escapeHTML(project.categories.join(" "))}">
-        <div class="project-top">
-          <span class="project-type">${escapeHTML(project.type)}</span>
-          <span class="project-number">${String(index + 1).padStart(2, "0")}</span>
-        </div>
-        <div class="project-art ${escapeHTML(project.artClass)}">${project.art}</div>
-        <h3>${escapeHTML(project.title)}</h3>
-        <p>${escapeHTML(project.description)}</p>
+      <article class="project-card">
+        <div class="project-top"><span class="project-type">${safeText(project.type)}</span><span class="project-number">0${index + 1}</span></div>
+        <div class="project-art ${safeText(project.artClass)}">${project.art}</div>
+        <h3>${safeText(project.title)}</h3>
+        <p>${safeText(project.description)}</p>
         <div class="project-tags">${tags}</div>
-        <a class="project-link" href="${escapeHTML(project.link)}" target="_blank" rel="noopener noreferrer">View repository <span>-&gt;</span></a>
+        <div class="project-links"><a class="project-link" href="${safeText(project.link)}" target="_blank" rel="noopener noreferrer">view project ↗</a>${liveLink}</div>
       </article>`;
   }
 
   function renderProjects(filter = "all") {
-    if (!projectsGrid || !projectCount) return;
-    const visibleProjects = projects.filter(project =>
-      filter === "all" || project.categories.includes(filter)
-    );
-    projectsGrid.innerHTML = visibleProjects.map((project, index) => createProjectCard(project, index)).join("");
-    projectCount.textContent = `${String(visibleProjects.length).padStart(2, "0")} PROJECTS`;
-    projectCount.setAttribute("aria-live", "polite");
-  }
-
-  if (menuToggle && navLinks) {
-    const closeMenu = () => {
-      navLinks.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Open navigation menu");
-      menuToggle.textContent = "☰";
-    };
-    menuToggle.textContent = "☰";
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
-      menuToggle.textContent = isOpen ? "×" : "☰";
-    });
-    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+    if (!projectsGrid) return;
+    const visible = projects.filter(project => filter === "all" || project.categories.includes(filter));
+    projectsGrid.innerHTML = visible.map(projectCard).join("");
   }
 
   filterButtons.forEach(button => {
@@ -114,67 +166,65 @@
     });
   });
 
-  const contactForm = document.getElementById("contactForm");
-  if (contactForm) {
-    const formStatus = document.getElementById("formStatus");
-    const fields = [
-      { input: document.getElementById("contactName"), error: document.getElementById("nameError"), label: "Name" },
-      { input: document.getElementById("contactEmail"), error: document.getElementById("emailError"), label: "Email" },
-      { input: document.getElementById("contactMessage"), error: document.getElementById("messageError"), label: "Message" }
-    ];
-
-    function setFieldError(field, message) {
-      field.error.textContent = message;
-      field.input.setAttribute("aria-invalid", message ? "true" : "false");
-    }
-
-    contactForm.addEventListener("submit", event => {
-      event.preventDefault();
-      let isValid = true;
-
-      fields.forEach(field => setFieldError(field, ""));
-      if (formStatus) formStatus.textContent = "";
-
-      const [nameField, emailField, messageField] = fields;
-      if (!nameField.input.value.trim()) {
-        setFieldError(nameField, "Please enter your name.");
-        isValid = false;
-      }
-      const emailValue = emailField.input.value.trim();
-      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailValue) {
-        setFieldError(emailField, "Please enter your email address.");
-        isValid = false;
-      } else if (!emailPattern.test(emailValue)) {
-        setFieldError(emailField, "Please enter a valid email address.");
-        isValid = false;
-      }
-      if (!messageField.input.value.trim()) {
-        setFieldError(messageField, "Please enter a message.");
-        isValid = false;
-      } else if (messageField.input.value.trim().length < 20) {
-        setFieldError(messageField, "Your message must be at least 20 characters.");
-        isValid = false;
-      }
-
-      if (!isValid) {
-        const firstInvalid = fields.find(field => field.input.getAttribute("aria-invalid") === "true");
-        if (firstInvalid) firstInvalid.input.focus();
-        if (formStatus) formStatus.textContent = "Please correct the highlighted fields and try again.";
-        return;
-      }
-
-      contactForm.reset();
-      fields.forEach(field => {
-        setFieldError(field, "");
-        field.input.removeAttribute("aria-invalid");
-      });
-      if (formStatus) formStatus.textContent = "Thank you! Your form was validated successfully. This demo does not send an email yet.";
+  if (menuToggle && navLinks) {
+    const closeMenu = () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.textContent = "☰";
+    };
+    menuToggle.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+      menuToggle.textContent = open ? "×" : "☰";
     });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  }
+
+  // Small cursor sparkles on fine-pointer devices; no effect on touch screens.
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (sparkleLayer && finePointer && !reducedMotion) {
+    let lastSparkle = 0;
+    document.addEventListener("pointermove", event => {
+      const now = performance.now();
+      if (now - lastSparkle < 42) return;
+      lastSparkle = now;
+      const sparkle = document.createElement("span");
+      sparkle.className = "sparkle";
+      sparkle.textContent = Math.random() > .5 ? "✦" : "✧";
+      sparkle.style.left = event.clientX + "px";
+      sparkle.style.top = event.clientY + "px";
+      sparkle.style.transform = `translate(-50%,-50%) rotate(${Math.random() * 50 - 25}deg)`;
+      sparkleLayer.appendChild(sparkle);
+      window.setTimeout(() => sparkle.remove(), 780);
+    }, { passive: true });
+  }
+
+  // Reveal section content as it enters the viewport.
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    const revealTargets = document.querySelectorAll(".section-intro,.story-quote,.story-copy,.skill-card,.cert-item,.highlight-card,.project-card");
+    revealTargets.forEach(element => element.classList.add("reveal"));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealTargets.forEach(element => observer.observe(element));
+    const projectObserver = new MutationObserver(() => {
+      projectsGrid.querySelectorAll(".project-card:not(.reveal)").forEach(card => {
+        card.classList.add("reveal");
+        requestAnimationFrame(() => card.classList.add("visible"));
+      });
+    });
+    if (projectsGrid) projectObserver.observe(projectsGrid, { childList: true });
   }
 
   renderProjects();
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
-  document.documentElement.classList.add("js-ready");
 })();
