@@ -1,150 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Sirigiri Charitha - Integrated M.Tech student in Computer Science and Engineering (Cybersecurity), building software and security-focused projects.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Sirigiri Charitha | Portfolio</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29182b">
+  <meta name="description" content="Sirigiri Charitha — Integrated M.Tech student specializing in Cybersecurity at SRMIST. Explore cybersecurity, software, AI and cloud projects.">
+  <meta property="og:title" content="Sirigiri Charitha | Cybersecurity & Technology">
+  <meta property="og:description" content="Cybersecurity-first portfolio featuring selected projects, research, certifications and achievements.">
+  <title>Sirigiri Charitha ✿ Cybersecurity & Technology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Nunito:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
-<body class="dark">
-  <div class="background-glow glow-one"></div>
-  <div class="background-glow glow-two"></div>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="sparkle-layer" id="sparkleLayer" aria-hidden="true"></div>
+
   <header class="site-header">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="brand-mark">SC</span><span>Sirigiri Charitha</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Sirigiri Charitha home">sirigiri.charitha <span>✿</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open navigation">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a><a href="#contact" class="nav-contact">Contact <span>-></span></a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="true">☀ Light mode</button>
+        <a href="#work">work</a>
+        <a href="#story">story</a>
+        <a href="#skills">skills</a>
+        <a href="#certifications">certs</a>
+        <a href="#contact">say hi</a>
       </div>
     </nav>
   </header>
 
   <main>
-    <section class="hero container" id="home">
+    <section class="hero wrap" id="home">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot"></span> OPEN TO INTERNSHIP OPPORTUNITIES</p>
-        <h1>Hi, I'm <span>Sirigiri<br class="desktop-break"> Charitha.</span></h1>
-        <h2>Building thoughtful software with a security-first mindset.</h2>
-        <p class="hero-description">I'm an Integrated M.Tech student in Computer Science and Engineering (Cybersecurity) at SRM Institute of Science and Technology. I enjoy exploring software development, AI-powered applications and practical cybersecurity solutions.</p>
+        <p class="handwritten hello">hello there! ♡</p>
+        <h1>Hi, I'm <span class="name-highlight">Charitha.</span><br>I explore <span class="typed-line"><span id="typedRole">Cybersecurity</span><span class="typing-caret" aria-hidden="true"></span></span></h1>
+        <p class="hero-description">I'm an Integrated M.Tech student at SRM Institute of Science and Technology, specializing in <strong>Cybersecurity</strong>. I enjoy exploring how systems can be made safer and building useful software, AI-powered applications and cloud-based solutions.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore my work <span>-></span></a>
-          <a class="button button-ghost" href="mailto:sirigiricharitha27@gmail.com">Get in touch <span>-></span></a>
+          <a class="pill-button pink" href="#work">see my work <span>✿</span></a>
+          <a class="pill-button yellow" href="https://github.com/sirigiricharitha27" target="_blank" rel="noopener noreferrer">github ↗</a>
+          <a class="pill-button cream" href="https://www.linkedin.com/in/sirigiri-charitha-9b5b60373/" target="_blank" rel="noopener noreferrer">linkedin ↗</a>
         </div>
-        <div class="social-links">
-          <a href="https://github.com/sirigiricharitha27" target="_blank" rel="noreferrer">GitHub -></a>
-          <a href="https://www.linkedin.com/in/sirigiri-charitha-9b5b60373" target="_blank" rel="noreferrer">LinkedIn -></a>
-          <span class="social-divider"></span><span>SRMIST | India</span>
-        </div>
+        <div class="hero-meta"><span>SRMIST · India</span><i></i><span>Expected graduation · May 2028</span></div>
       </div>
-      <div class="hero-visual" aria-label="Decorative introduction graphic">
-        <div class="orbit orbit-outer"></div><div class="orbit orbit-inner"></div>
-        <div class="hero-card">
-          <div class="card-top"><span>PROFILE / 2026</span><span class="card-live"> AVAILABLE</span></div>
-          <div class="monogram">SC<span>.</span></div>
-          <div class="hero-card-name">Sirigiri Charitha</div>
-          <div class="hero-card-role">CSE | Cybersecurity</div>
-          <div class="card-line"></div>
-          <div class="card-meta"><span>DEGREE</span><strong>Integrated M.Tech</strong></div>
-          <div class="card-meta"><span>GRADUATION</span><strong>May 2028</strong></div>
-          <div class="card-meta"><span>INTERESTS</span><strong>Software | AI | Security</strong></div>
-          <div class="card-code">01010011&nbsp; 01000011&nbsp; 01001001</div>
+
+      <div class="hero-art" aria-label="Decorative cybersecurity profile illustration">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="flower flower-a">✿</div><div class="flower flower-b">✧</div>
+        <div class="profile-orb">
+          <div class="profile-symbol">SC<span>✦</span></div>
+          <div class="profile-caption">curious mind · security first</div>
         </div>
-        <span class="floating-chip chip-one">Python</span><span class="floating-chip chip-two">Cybersecurity</span><span class="floating-chip chip-three">AI / ML</span>
+        <div class="sticker sticker-top">｡ﾟ•┈୨♡୧┈•ﾟ｡</div>
+        <div class="sticker sticker-bottom">CSE × CYBERSECURITY</div>
+        <div class="tiny-note note-left">building & learning</div>
+        <div class="tiny-note note-right">stay curious ✧</div>
       </div>
-      <a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span></span></a>
+      <a class="scroll-cue" href="#story">scroll a little <span>↓</span></a>
     </section>
 
-    <section class="section container" id="about">
-      <div class="section-heading"><p class="eyebrow">01 / ABOUT</p><h2>A little about <span>me.</span></h2></div>
-      <div class="about-grid">
-        <div class="about-lead"><p class="large-copy">Curious by nature. Always learning. Focused on turning ideas into useful, well-built applications.</p></div>
-        <div class="about-detail"><p>I'm currently pursuing a five-year Integrated M.Tech in CSE (Cybersecurity) at SRMIST, with an expected graduation in May 2028. My academic and project experience spans web development, machine learning, databases, and cybersecurity.</p><p>I value practical learning, clear documentation, collaboration and building projects that solve meaningful problems. I'm currently looking for opportunities to grow in software development, full-stack engineering and related technical roles.</p><div class="about-facts"><div><strong>2028</strong><span>Expected graduation</span></div><div><strong>SRMIST</strong><span>University</span></div><div><strong>India</strong><span>Based in</span></div></div></div>
+    <section class="section wrap" id="story">
+      <div class="section-intro">
+        <p class="eyebrow">01 / MY STORY</p>
+        <h2>A little about <span>me.</span></h2>
       </div>
-    </section>
-
-    <section class="section section-muted" id="skills">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">02 / TOOLKIT</p><h2>Skills & <span>technologies.</span></h2><p class="section-subtitle">Tools and concepts I've worked with through coursework, projects and independent learning.</p></div>
-        <div class="skills-grid">
-          <article class="skill-panel"><div class="skill-icon"></div><h3>Programming</h3><div class="tags"><span>C</span><span>C++</span><span>Java</span><span>Python</span><span>JavaScript</span></div></article>
-          <article class="skill-panel"><div class="skill-icon"></div><h3>Web development</h3><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flask</span><span>REST APIs</span></div></article>
-          <article class="skill-panel"><div class="skill-icon"></div><h3>Data & AI</h3><div class="tags"><span>SQL / MySQL</span><span>TensorFlow</span><span>OpenCV</span><span>CNN</span><span>Machine Learning</span></div></article>
-          <article class="skill-panel"><div class="skill-icon"></div><h3>Security & tools</h3><div class="tags"><span>Cybersecurity</span><span>FortiOS</span><span>Git</span><span>GitHub</span><span>VS Code</span></div></article>
+      <div class="story-grid">
+        <div class="story-quote">
+          <p class="handwritten quote-mark">a curious mind with a security-first view ♡</p>
+          <h3>Making technology useful, thoughtful and a little more secure.</h3>
+          <span class="doodle">✳</span>
         </div>
-      </div>
-    </section>
-
-    <section class="section container" id="projects">
-      <div class="section-heading projects-heading"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects that <span>I've built.</span></h2><p class="section-subtitle">A selection of academic, research and independent projects.</p></div><span class="project-count">09 PROJECTS</span></div>
-      <div class="filter-row" role="group" aria-label="Filter projects">
-        <button class="filter-button active" data-filter="all" aria-pressed="true">All work</button><button class="filter-button" data-filter="software" aria-pressed="false">Software</button><button class="filter-button" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter-button" data-filter="security" aria-pressed="false">Cybersecurity</button><button class="filter-button" data-filter="research" aria-pressed="false">Research</button>
-      </div>
-      <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
-      <p class="more-work">More experiments and code on <a href="https://github.com/sirigiricharitha27" target="_blank" rel="noreferrer">my GitHub profile -></a>.</p>
-    </section>
-
-
-
-    <section class="section section-muted" id="certifications">
-      <div class="container">
-        <div class="section-heading credentials-heading">
-          <p class="eyebrow">04 / CERTIFICATIONS</p>
-          <h2>Certifications &amp; <span>credentials.</span></h2>
-          <p class="section-subtitle">A collection of courses and certifications that reflect my ongoing learning across technology, AI, networking and security.</p>
-        </div>
-        <div class="credentials-grid">
-          <article class="credential-card"><span class="credential-number">01</span><div><h3>Fortinet NSE 1</h3><p>Network security fundamentals</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">02</span><div><h3>Fortinet NSE 2</h3><p>Network security fundamentals</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">03</span><div><h3>Fortinet NSE 3</h3><p>Network security fundamentals</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">04</span><div><h3>Fortinet NSE 4 – FortiOS Administrator</h3><p>Firewall administration and network security</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">05</span><div><h3>Fortinet NSE 5 – Cloud Security</h3><p>Cloud security concepts and protection</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">06</span><div><h3>Oracle OCI AI Foundations Associate</h3><p>Artificial intelligence foundations</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">07</span><div><h3>Oracle Agentic AI Foundations Associate</h3><p>Agentic artificial intelligence foundations</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">08</span><div><h3>NPTEL – Programming in Java (2024)</h3><p>Java programming</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">09</span><div><h3>NPTEL – Introduction to Database Management Systems (2025)</h3><p>Database management systems</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">10</span><div><h3>NPTEL – Privacy and Security in Online Social Media (2026)</h3><p>Privacy and information security</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">11</span><div><h3>NPTEL – Cyber Security and Privacy (2026)</h3><p>Cybersecurity and privacy</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">12</span><div><h3>Cisco Networking Academy – Networking Basics (2025)</h3><p>Networking fundamentals</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
-          <article class="credential-card"><span class="credential-number">13</span><div><h3>Udemy – C, C++ and Object-Oriented Programming</h3><p>Programming and OOP fundamentals</p></div><span class="credential-mark" aria-hidden="true">↗</span></article>
+        <div class="story-copy">
+          <p>I'm pursuing a five-year Integrated M.Tech in Computer Science and Engineering at <strong>SRM Institute of Science and Technology</strong>, with Cybersecurity as my main specialization. My learning spans security concepts, software development, web technologies, cloud computing and AI.</p>
+          <p>I like turning ideas into working projects, exploring how technology can solve everyday problems, and learning by building. I'm especially interested in cybersecurity-aware software, practical AI applications and collaborative engineering work.</p>
+          <div class="quick-facts">
+            <div><strong>2028</strong><span>graduation goal</span></div>
+            <div><strong>SRMIST</strong><span>university</span></div>
+            <div><strong>Cybersecurity</strong><span>main specialization</span></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section container contact-section" id="contact">
-      <p class="eyebrow">05 / CONTACT</p><h2>Have an opportunity<br>or idea? <span>Let's connect.</span></h2><p class="contact-copy">I'm open to internships, collaborative projects and opportunities to learn and contribute.</p>
-      <form class="contact-form" id="contactForm" novalidate>
-        <div class="form-field">
-          <label for="contactName">Name</label>
-          <input id="contactName" name="name" type="text" autocomplete="name" required aria-describedby="nameError">
-          <span class="field-error" id="nameError"></span>
+    <section class="section section-soft" id="work">
+      <div class="wrap">
+        <div class="section-intro work-heading">
+          <div><p class="eyebrow">02 / SELECTED WORK</p><h2>Projects that <span>I've built.</span></h2><p class="section-subtitle">A few things I've explored, designed and developed — from security-focused ideas to AI-powered applications.</p></div>
+          <span class="side-doodle">✿ made with curiosity</span>
         </div>
-        <div class="form-field">
-          <label for="contactEmail">Email</label>
-          <input id="contactEmail" name="email" type="email" autocomplete="email" required aria-describedby="emailError">
-          <span class="field-error" id="emailError"></span>
+        <div class="filter-row" role="group" aria-label="Filter projects">
+          <button class="filter-button active" data-filter="all" aria-pressed="true">all</button>
+          <button class="filter-button" data-filter="security" aria-pressed="false">cybersecurity</button>
+          <button class="filter-button" data-filter="software" aria-pressed="false">software</button>
+          <button class="filter-button" data-filter="ai" aria-pressed="false">AI / ML</button>
+          <button class="filter-button" data-filter="research" aria-pressed="false">research</button>
         </div>
-        <div class="form-field">
-          <label for="contactMessage">Message</label>
-          <textarea id="contactMessage" name="message" rows="5" minlength="20" required aria-describedby="messageError"></textarea>
-          <span class="field-error" id="messageError"></span>
+        <div class="projects-grid" id="projectsGrid" aria-live="polite"></div>
+        <p class="more-work">There’s more on <a href="https://github.com/sirigiricharitha27" target="_blank" rel="noopener noreferrer">GitHub ↗</a></p>
+      </div>
+    </section>
+
+    <section class="section wrap" id="skills">
+      <div class="section-intro"><p class="eyebrow">03 / MY TOOLKIT</p><h2>Things I work <span>with.</span></h2><p class="section-subtitle">A growing toolkit built through coursework, certifications and hands-on projects.</p></div>
+      <div class="skills-grid">
+        <article class="skill-card"><span class="skill-emoji">🛡️</span><h3>Cybersecurity</h3><p>Security fundamentals · FortiOS · Cloud security · API security · Network security</p></article>
+        <article class="skill-card"><span class="skill-emoji">⌘</span><h3>Programming</h3><p>Python · C · C++ · Java · JavaScript · Object-oriented programming</p></article>
+        <article class="skill-card"><span class="skill-emoji">✿</span><h3>Web & backend</h3><p>HTML · CSS · React · Node.js · Flask · FastAPI · REST APIs</p></article>
+        <article class="skill-card"><span class="skill-emoji">✧</span><h3>AI & data</h3><p>Machine learning · TensorFlow · Keras · OpenCV · CNN · SQL · MySQL</p></article>
+        <article class="skill-card"><span class="skill-emoji">☁️</span><h3>Cloud & tools</h3><p>Oracle Cloud foundations · Amazon Bedrock · Git · GitHub · VS Code</p></article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="certifications">
+      <div class="wrap">
+        <div class="section-intro"><p class="eyebrow">04 / LEARNING MILESTONES</p><h2>Certifications & <span>courses.</span></h2><p class="section-subtitle">Selected credentials across cybersecurity, cloud, AI, networking and computer science.</p></div>
+        <div class="cert-list">
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Fortinet NSE 5 — Certified in Cloud Security</h3><p>Fortinet · December 2026</p></div><span class="cert-category">CLOUD SECURITY</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Fortinet NSE 4 — Certified in FortiOS</h3><p>Fortinet</p></div><span class="cert-category">NETWORK SECURITY</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Fortinet NSE 1, NSE 2 & NSE 3</h3><p>Fortinet · Network security foundations</p></div><span class="cert-category">SECURITY</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>API Penetration Testing</h3><p>APIsec University · 12 hours · December 2026</p></div><span class="cert-category">API SECURITY</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Oracle Cloud Infrastructure AI Foundations Associate</h3><p>Oracle</p></div><span class="cert-category">CLOUD & AI</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Oracle Agentic AI Foundations Associate</h3><p>Oracle</p></div><span class="cert-category">ARTIFICIAL INTELLIGENCE</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Privacy and Security in Online Social Media</h3><p>NPTEL · July–October 2026 · 4 credits</p></div><span class="cert-category">PRIVACY</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Programming in Java</h3><p>NPTEL</p></div><span class="cert-category">PROGRAMMING</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Introduction to Database Management Systems</h3><p>NPTEL</p></div><span class="cert-category">DATABASES</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Cyber Security and Privacy</h3><p>NPTEL</p></div><span class="cert-category">CYBERSECURITY</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Networking Basics</h3><p>Cisco Networking Academy</p></div><span class="cert-category">NETWORKING</span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>Software Engineer Certificate</h3><p>HackerRank</p></div><span class="cert-category"><a href="https://www.hackerrank.com/certificates/73226e6b2d91" target="_blank" rel="noopener noreferrer">VIEW CERTIFICATE ↗</a></span></article>
+          <article class="cert-item"><span class="cert-icon">✦</span><div><h3>C, C++ & Object-Oriented Programming</h3><p>Udemy</p></div><span class="cert-category">PROGRAMMING</span></article>
         </div>
-        <button class="button button-primary contact-submit" type="submit">Send message <span>-></span></button>
-        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-      </form>
-      <div class="contact-actions"><a class="button button-ghost" href="mailto:sirigiricharitha27@gmail.com">Email me directly <span>-></span></a><a class="button button-ghost" href="https://www.linkedin.com/in/sirigiri-charitha-9b5b60373" target="_blank" rel="noreferrer">Connect on LinkedIn <span>-></span></a></div>
-      <div class="contact-email">sirigiricharitha27@gmail.com</div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="highlights">
+      <div class="section-intro"><p class="eyebrow">05 / BEYOND THE SCREEN</p><h2>Some proud <span>moments.</span></h2></div>
+      <div class="highlights-grid">
+        <article class="highlight-card"><span>🏆</span><div><h3>Top 5 — CTF</h3><p>Recognized among the top five participants in a Capture The Flag competition.</p></div></article>
+        <article class="highlight-card"><span>📄</span><div><h3>IEEE ICNCCom 2026</h3><p>Co-author of HEBAP-FDS research, presented in the IEEE ICNCCom 2026 context.</p></div></article>
+        <article class="highlight-card"><span>⚔️</span><div><h3>Fencing</h3><p>National-level fencing player and state gold medalist.</p></div></article>
+        <article class="highlight-card"><span>✿</span><div><h3>Aaruush ’25</h3><p>Committee Head at SRMIST’s student-run techno-management fest.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="wrap contact-inner">
+        <p class="eyebrow">06 / LET'S CONNECT</p>
+        <h2>Have a project, idea<br>or opportunity? <span>Say hi!</span></h2>
+        <p>I'm always happy to connect, learn, collaborate and explore meaningful opportunities in cybersecurity and technology.</p>
+        <div class="contact-buttons">
+          <a class="pill-button pink" href="mailto:sirigiricharitha27@gmail.com">send me an email ↗</a>
+          <a class="pill-button cream" href="https://www.linkedin.com/in/sirigiri-charitha-9b5b60373/" target="_blank" rel="noopener noreferrer">let's connect ↗</a>
+          <a class="pill-button yellow" href="https://github.com/sirigiricharitha27" target="_blank" rel="noopener noreferrer">find me on GitHub ↗</a>
+        </div>
+        <a class="email-link" href="mailto:sirigiricharitha27@gmail.com">sirigiricharitha27@gmail.com</a>
+      </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">SC</span><span>Sirigiri Charitha</span></a><span><span id="year">2026</span> Sirigiri Charitha. Built with care.</span><a href="#home" class="back-top">Back to top </a></div></footer>
+  <footer class="footer wrap"><a class="brand" href="#home">sirigiri.charitha <span>✿</span></a><p>Designed with curiosity & a little sparkle. © <span id="year">2026</span> Sirigiri Charitha</p><a href="#home">back to top ↑</a></footer>
   <script src="script.js"></script>
 </body>
 </html>
-
-
-
