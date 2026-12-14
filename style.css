@@ -493,3 +493,147 @@ body{
  .nav-links{background:#281728!important;border-color:#56384f!important}
  .contact-section{width:calc(100% - 32px)!important}
 }
+
+
+/* Layout refinement: keep the hero artwork composed on every screen size. */
+.hero-art{
+  min-width:0;
+  min-height:430px;
+  height:clamp(390px,38vw,470px);
+  overflow:visible;
+  isolation:isolate;
+}
+.profile-orb{
+  width:clamp(220px,23vw,290px);
+  max-width:68%;
+  position:relative;
+  z-index:2;
+}
+.orbit{z-index:0;pointer-events:none}
+.flower,.sticker,.tiny-note{position:absolute;z-index:4;display:block!important}
+.flower-a{top:9%;left:9%;font-size:28px}
+.flower-b{top:20%;right:20%;font-size:26px}
+.sticker{
+  padding:9px 16px;
+  font-size:clamp(10px,.9vw,13px);
+  white-space:nowrap;
+  box-shadow:3px 4px 0 rgba(0,0,0,.28)!important;
+}
+.sticker-top{top:12%;right:3%;transform:rotate(7deg)}
+.sticker-bottom{bottom:11%;left:5%;transform:rotate(-5deg)}
+.tiny-note{padding:7px 12px;font-size:clamp(12px,1.1vw,15px);white-space:nowrap}
+.note-left{left:0;top:47%;transform:rotate(-8deg)}
+.note-right{right:0;bottom:28%;transform:rotate(7deg)}
+.hero-art .profile-symbol{font-size:clamp(70px,7vw,92px)}
+.hero-art .profile-caption{font-size:clamp(9px,.8vw,11px);text-align:center}
+
+/* Project cards: less wall-to-wall pink, more plum + mixed pastel accents. */
+#work.section-soft{
+  background:rgba(49,29,48,.96)!important;
+  padding:clamp(76px,8vw,112px) 0!important;
+  border-block:1px solid #56384f!important;
+}
+#work .wrap{width:min(1260px,calc(100% - 88px))}
+#work .section-intro{margin-bottom:34px}
+#work .section-subtitle{max-width:720px}
+#work .filter-row{gap:11px;margin-bottom:30px}
+#work .projects-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#work .project-card{
+  min-width:0;
+  padding:20px;
+  background:linear-gradient(155deg,#3b293b,#332232)!important;
+  color:#fff4f7!important;
+  border:1px solid #62465b!important;
+  border-radius:22px!important;
+  box-shadow:0 8px 0 rgba(14,8,16,.22)!important;
+  transform:perspective(1000px) translateY(0) rotateX(0) rotateY(0);
+  transform-origin:center;
+  transition:transform .62s cubic-bezier(.2,.75,.25,1),box-shadow .62s ease,border-color .62s ease,background .62s ease!important;
+  will-change:transform;
+}
+#work .project-card:hover{
+  transform:perspective(1000px) translateY(-7px) rotateX(1.2deg) rotateY(-1.2deg)!important;
+  border-color:#e99abb!important;
+  box-shadow:0 15px 24px rgba(10,5,12,.28),0 0 0 1px rgba(246,164,197,.12)!important;
+}
+#work .project-card h3{color:#fff4f7!important;font-size:19px}
+#work .project-card>p{color:#d6c4d0!important;line-height:1.85}
+#work .project-type,#work .project-number{color:#f3a6c4!important}
+#work .project-art{
+  height:142px;
+  border-radius:16px!important;
+  margin-bottom:19px;
+  color:#40283a!important;
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:inset 0 1px rgba(255,255,255,.35);
+}
+#work .art-research{background:linear-gradient(135deg,#e9d9fa,#f4e8ff)!important}
+#work .art-shield{background:linear-gradient(135deg,#f7bfd5,#ffdce8)!important}
+#work .art-voice{background:linear-gradient(135deg,#ffe69a,#fff0c5)!important}
+#work .art-life{background:linear-gradient(135deg,#cde9dc,#e6f5eb)!important}
+#work .art-prep{background:linear-gradient(135deg,#ffd9bd,#ffeadb)!important}
+#work .art-grid{background:linear-gradient(135deg,#d7e6fa,#edf3ff)!important}
+#work .art-skin{background:linear-gradient(135deg,#f4c9d5,#fbe4e8)!important}
+#work .art-handover{background:linear-gradient(135deg,#ddd2f0,#f0e9fa)!important}
+#work .project-art:before{opacity:.22}
+#work .project-tags{gap:7px}
+#work .project-tags span{
+  padding:5px 9px;
+  background:#493449!important;
+  border:1px solid #70536a!important;
+  color:#f7dce8!important;
+  border-radius:999px!important;
+  font:10px var(--sans);
+}
+#work .project-links{border-color:#65485c!important;padding-top:14px}
+#work .project-links a{color:#f4a7c5!important}
+#work .more-work{color:#d4c0ce!important}
+#work .more-work a{color:#ffe69a!important}
+
+/* Responsive spacing and a deliberate, non-overlapping hero illustration. */
+@media(max-width:1000px){
+  #work .wrap{width:min(100% - 56px,900px)}
+  #work .projects-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .hero-art{min-height:380px;height:390px}
+  .sticker-top{right:1%}
+  .note-left{left:1%}
+  .note-right{right:1%}
+}
+@media(max-width:760px){
+  .hero{padding-top:42px;gap:22px}
+  .hero-art{height:370px;min-height:370px;width:100%;margin:4px auto 18px}
+  .profile-orb{width:clamp(205px,58vw,245px);max-width:66%}
+  .sticker{padding:7px 11px;font-size:9px}
+  .sticker-top{top:8%;right:0}
+  .sticker-bottom{bottom:8%;left:0}
+  .tiny-note{padding:6px 9px;font-size:12px}
+  .note-left{left:0;top:44%}
+  .note-right{right:0;bottom:25%}
+  .flower-a{top:5%;left:8%}
+  .flower-b{top:17%;right:16%}
+  #work .wrap{width:calc(100% - 36px)}
+  #work.section-soft{padding:68px 0!important}
+  #work .projects-grid{gap:16px}
+  #work .project-card{padding:17px}
+}
+@media(max-width:520px){
+  .hero-art{height:330px;min-height:330px}
+  .profile-orb{width:205px;max-width:65%}
+  .orbit{width:290px;height:290px}
+  .orbit-b{width:330px;height:215px}
+  .sticker-top{top:7%;right:-2%}
+  .sticker-bottom{bottom:7%;left:-1%}
+  .note-left{top:42%;left:-2%}
+  .note-right{bottom:24%;right:-2%}
+  .flower-a{top:3%;left:7%}
+  .flower-b{top:15%;right:15%}
+  #work .projects-grid{grid-template-columns:1fr;gap:17px}
+  #work .project-card{padding:18px}
+  #work .project-art{height:132px}
+}
+@media(hover:none){
+  #work .project-card{transition:box-shadow .35s ease,border-color .35s ease!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #work .project-card{transition:none!important;transform:none!important}
+}
