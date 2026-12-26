@@ -748,3 +748,31 @@ body{
   .contact-section::before,.contact-section::after,.availability-pill,
   .contact-inner h2,.contact-inner h2 span{animation:none!important}
 }
+
+/* Overall page background: lift the plum tone while preserving the palette. */
+:root{
+  --bg:#49384d;
+  --surface:#55445a;
+  --surface-2:#604b62;
+  --ink:#fff7fa;
+  --muted:#ead9e5;
+  --line:#806b82;
+}
+html,body{
+  background-color:#49384d!important;
+  color:#fff7fa!important;
+}
+body{
+  background-image:
+    radial-gradient(rgba(255,220,236,.14) .85px,transparent .85px),
+    radial-gradient(ellipse at 18% 8%,rgba(245,141,184,.11),transparent 42%),
+    radial-gradient(ellipse at 86% 78%,rgba(255,230,154,.07),transparent 38%)!important;
+  background-size:26px 26px,auto,auto!important;
+}
+.site-header{
+  background:rgba(73,56,77,.96)!important;
+  border-bottom-color:#806b82!important;
+}
+@media(max-width:760px){
+  .nav-links{background:rgba(73,56,77,.99)!important;border-color:#806b82!important}
+}
