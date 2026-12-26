@@ -110,6 +110,16 @@
       artClass: "art-handover"
     },
     {
+      title: "WITNESS",
+      description: "An evidence-constrained digital forensic timeline platform that analyses multi-source logs with uncertain clock offsets, derives feasible time intervals using graph-based constraints, and classifies event-order claims as settled, contested, boundary, simultaneous or undecidable. Includes integrity verification, conflict diagnosis and investigation replay.",
+      tags: ["Python", "Flask", "Floyd–Warshall", "Bellman–Ford", "JavaScript", "SVG"],
+      link: "https://github.com/sirigiricharitha27/WITNESS",
+      categories: ["security", "software"],
+      type: "DIGITAL FORENSICS · INVESTIGATION PLATFORM",
+      art: '<span class="art-symbol">⌛</span><span class="art-caption">EVIDENCE × TIME</span>',
+      artClass: "art-research"
+    },
+    {
       title: "Skin Cancer Detection",
       description: "A machine-learning project exploring skin lesion image classification using a convolutional neural network.",
       tags: ["Python", "TensorFlow", "Keras", "CNN", "MySQL"],
