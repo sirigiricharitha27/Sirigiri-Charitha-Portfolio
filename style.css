@@ -319,10 +319,10 @@ body{
 }
 .brand{color:#fff4f7!important}
 .brand:before{
- content:'✿'!important;
+ content:'💗'!important;
  background:transparent!important;
  color:#f58db8!important;
- font-size:21px!important;
+ font-size:19px!important;
 }
 .nav-links a{color:#fff0f5!important}
 .nav-links a:hover{color:#f6a4c5!important}
