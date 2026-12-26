@@ -637,3 +637,19 @@ body{
 @media(prefers-reduced-motion:reduce){
   #work .project-card{transition:none!important;transform:none!important}
 }
+
+
+/* Small motion accents only — preserve the existing theme and layout. */
+@keyframes orbit-turn-a{to{transform:rotate(360deg)}}
+@keyframes orbit-turn-b{to{transform:rotate(328deg)}}
+@keyframes ambient-drift-a{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(-22px,18px,0)}}
+@keyframes ambient-drift-b{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(18px,-20px,0)}}
+.orbit-a{animation:orbit-turn-a 34s linear infinite}
+.orbit-b{animation:orbit-turn-b 46s linear infinite}
+.ambient-one{animation:ambient-drift-a 18s ease-in-out infinite}
+.ambient-two{animation:ambient-drift-b 22s ease-in-out infinite}
+.social-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid var(--line);color:var(--ink);background:transparent;transition:transform .25s ease,color .25s ease,border-color .25s ease}
+.social-icon svg{display:block;width:19px;height:19px}
+.social-icon:hover{transform:translateY(-4px);color:var(--lime);border-color:var(--lime)}
+.hero-actions .social-icon,.contact-buttons .social-icon{margin-left:2px}
+@media(prefers-reduced-motion:reduce){.orbit-a,.orbit-b,.ambient-one,.ambient-two{animation:none!important}}
