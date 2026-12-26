@@ -653,3 +653,98 @@ body{
 .social-icon:hover{transform:translateY(-4px);color:var(--lime);border-color:var(--lime)}
 .hero-actions .social-icon,.contact-buttons .social-icon{margin-left:2px}
 @media(prefers-reduced-motion:reduce){.orbit-a,.orbit-b,.ambient-one,.ambient-two{animation:none!important}}
+
+
+/* Contact finale: clearer type, softly brighter backdrop, gentle decorative motion. */
+.contact-section{
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background:linear-gradient(135deg,#fff0f5 0%,#fff8f3 52%,#f8efff 100%)!important;
+  border-top:1px solid #f0d9e5!important;
+}
+.contact-section::before,.contact-section::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+  border-radius:50%;
+  filter:blur(2px);
+}
+.contact-section::before{
+  width:210px;height:210px;left:5%;top:12%;
+  border:1px solid rgba(201,111,147,.22);
+  box-shadow:0 0 0 22px rgba(255,255,255,.22),0 0 70px rgba(237,169,195,.25);
+  animation:contact-drift-one 9s ease-in-out infinite;
+}
+.contact-section::after{
+  width:145px;height:145px;right:8%;bottom:10%;
+  border:1px dashed rgba(154,123,209,.3);
+  box-shadow:0 0 0 18px rgba(255,255,255,.2),0 0 60px rgba(195,164,225,.25);
+  animation:contact-drift-two 11s ease-in-out infinite;
+}
+@keyframes contact-drift-one{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(14px,-18px,0) rotate(12deg)}}
+@keyframes contact-drift-two{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-16px,14px,0) rotate(-14deg)}}
+.contact-inner{position:relative;z-index:1}
+.contact-inner .eyebrow{color:#a34f77!important}
+.contact-kicker{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;
+  margin:5px 0 22px!important;
+  color:#783b5a!important;
+  font-family:var(--sans)!important;
+  font-size:clamp(17px,2vw,22px)!important;
+  font-weight:800!important;
+  letter-spacing:0!important;
+  line-height:1.5;
+  text-shadow:0 1px 0 rgba(255,255,255,.8);
+}
+.availability-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:8px 14px;border:1px solid #e7b5c9;border-radius:999px;
+  background:rgba(255,255,255,.78);color:#934765;
+  font-size:11px;font-weight:900;letter-spacing:.1em;
+  box-shadow:0 5px 18px rgba(180,105,140,.1);
+  animation:availability-pulse 2.8s ease-in-out infinite;
+}
+.availability-pill i{
+  width:8px;height:8px;border-radius:50%;background:#6ebf91;
+  box-shadow:0 0 0 4px rgba(110,191,145,.16);
+}
+@keyframes availability-pulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.contact-inner h2{
+  color:#493344!important;
+  text-shadow:0 2px 0 rgba(255,255,255,.7);
+  animation:contact-title-float 5s ease-in-out infinite;
+}
+.contact-inner h2 span{color:#bf648d!important;display:inline-block;animation:contact-heartbeat 2.6s ease-in-out infinite}
+@keyframes contact-title-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes contact-heartbeat{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(9deg) scale(1.12)}}
+.contact-inner>p:not(.eyebrow):not(.contact-kicker){
+  color:#745c6b!important;font-size:15px!important;line-height:1.9;
+}
+.contact-section .social-icon{
+  background:rgba(255,255,255,.82);border-color:#e8c7d6;color:#70465a;
+  box-shadow:0 5px 16px rgba(146,91,119,.1);
+}
+.contact-section .social-icon:hover{
+  transform:translateY(-6px) rotate(-5deg);
+  color:#a34f77;border-color:#d58eae;
+  box-shadow:0 12px 24px rgba(146,91,119,.17);
+}
+.contact-section .email-link{
+  color:#984d72!important;font-size:13px!important;
+  padding:9px 15px;border-radius:999px;
+  background:rgba(255,255,255,.62);
+  border:1px solid rgba(218,167,190,.55);
+  transition:transform .25s ease,background .25s ease;
+}
+.contact-section .email-link:hover{transform:translateY(-3px);background:#fff}
+@media(max-width:600px){
+  .contact-kicker{font-size:17px!important;gap:9px}
+  .contact-section::before{width:120px;height:120px;left:-35px;top:8%}
+  .contact-section::after{width:100px;height:100px;right:-25px;bottom:8%}
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-section::before,.contact-section::after,.availability-pill,
+  .contact-inner h2,.contact-inner h2 span{animation:none!important}
+}
